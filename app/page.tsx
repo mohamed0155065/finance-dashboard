@@ -8,6 +8,7 @@ import { SpendingChart } from '@/components/dashboard/SpendingChart';
 import { TransactionFilters } from '@/components/transactions/TransactionFilters';
 import { TransactionList } from '@/components/transactions/TransactionList';
 import { Insights } from '@/components/dashboard/Insights';
+import { AddTransactionForm } from '@/components/transactions/AddTransactionForm';
 
 export default function Home() {
   return (
@@ -27,6 +28,7 @@ export default function Home() {
         </div>
 
         <div>
+          <AddTransactionForm />
           <TransactionFilters />
           <TransactionList />
         </div>
