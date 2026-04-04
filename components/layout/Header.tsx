@@ -1,14 +1,43 @@
-// src/components/layout/Header.tsx
+// components/layout/Header.tsx
+// Main header with theme toggle and role selector
+
 'use client';
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { useAppContext } from '@/context/AppContext';
-import { useTheme } from '@/context/ThemeContext';
 import { User, Moon, Sun } from 'lucide-react';
 
 export const Header = () => {
     const { role, setRole } = useAppContext();
-    const { theme, toggleTheme } = useTheme();
+    const [isDark, setIsDark] = useState(false);
+    const [mounted, setMounted] = useState(false);
+
+    // Load saved theme preference on mount
+    useEffect(() => {
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark') {
+            setIsDark(true);
+            document.documentElement.classList.add('dark');
+        }
+        setMounted(true);
+    }, []);
+
+    // Toggle between dark and light mode
+    const toggleTheme = () => {
+        setIsDark((prev) => {
+            const newValue = !prev;
+
+            if (newValue) {
+                document.documentElement.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+            }
+
+            return newValue;
+        });
+    };
 
     return (
         <header className="bg-white dark:bg-gray-800 shadow-sm border-b dark:border-gray-700">
@@ -19,17 +48,22 @@ export const Header = () => {
                     </h1>
 
                     <div className="flex items-center gap-4">
-                        <button
-                            onClick={toggleTheme}
-                            className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
-                        >
-                            {theme === 'light' ? (
-                                <Moon className="w-5 h-5 text-gray-600 dark:text-gray-300" />
-                            ) : (
-                                <Sun className="w-5 h-5 text-gray-600 dark:text-gray-300" />
-                            )}
-                        </button>
+                        {/* Theme toggle button */}
+                        {mounted && (
+                            <button
+                                onClick={toggleTheme}
+                                className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+                                aria-label="Toggle theme"
+                            >
+                                {isDark ? (
+                                    <Sun className="w-5 h-5 text-gray-300" />
+                                ) : (
+                                    <Moon className="w-5 h-5 text-gray-600" />
+                                )}
+                            </button>
+                        )}
 
+                        {/* Role selector */}
                         <div className="flex items-center gap-2">
                             <User className="w-5 h-5 text-gray-600 dark:text-gray-300" />
                             <select

@@ -1,15 +1,17 @@
-// src/components/dashboard/BalanceChart.tsx
+// components/dashboard/BalanceChart.tsx
+// Displays balance trend over time using a line chart
+
 'use client';
 
 import React from 'react';
-import { useAppContext } from '@/context/AppContext';
-import { Card } from '@/components/ui/Card';
+import { useAppContext } from '../../context/AppContext';
+import { Card } from '@/components/ui/card';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 
 export const BalanceChart = () => {
     const { transactions } = useAppContext();
 
-    // تحويل المعاملات لـ Chart Data
+    // Calculate cumulative balance over time
     const chartData = transactions
         .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime())
         .reduce((acc: any[], transaction) => {
@@ -26,7 +28,9 @@ export const BalanceChart = () => {
 
     return (
         <Card>
-            <h3 className="text-lg font-semibold text-gray-900 mb-4">Balance Trend</h3>
+            <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
+                Balance Trend
+            </h3>
             <ResponsiveContainer width="100%" height={300}>
                 <LineChart data={chartData}>
                     <CartesianGrid strokeDasharray="3 3" />

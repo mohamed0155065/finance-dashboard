@@ -1,8 +1,10 @@
-// src/components/dashboard/SummaryCards.tsx
+// components/dashboard/SummaryCards.tsx
+// Displays summary cards for total balance, income, and expenses
+
 'use client';
 
 import React from 'react';
-import { useAppContext } from '@/context/AppContext';
+import { useAppContext } from '../../context/AppContext';
 import { calculateSummary } from '@/utlis/helpers';
 import { Card } from '@/components/ui/card';
 import { Wallet, TrendingUp, TrendingDown } from 'lucide-react';
@@ -16,22 +18,22 @@ export const SummaryCards = () => {
             title: 'Total Balance',
             value: summary.totalBalance,
             icon: Wallet,
-            color: 'text-blue-600',
-            bgColor: 'bg-blue-50',
+            color: 'text-blue-600 dark:text-blue-400',
+            bgColor: 'bg-blue-50 dark:bg-blue-900/20',
         },
         {
             title: 'Total Income',
             value: summary.totalIncome,
             icon: TrendingUp,
-            color: 'text-green-600',
-            bgColor: 'bg-green-50',
+            color: 'text-green-600 dark:text-green-400',
+            bgColor: 'bg-green-50 dark:bg-green-900/20',
         },
         {
             title: 'Total Expenses',
             value: summary.totalExpenses,
             icon: TrendingDown,
-            color: 'text-red-600',
-            bgColor: 'bg-red-50',
+            color: 'text-red-600 dark:text-red-400',
+            bgColor: 'bg-red-50 dark:bg-red-900/20',
         },
     ];
 
@@ -41,8 +43,10 @@ export const SummaryCards = () => {
                 <Card key={index}>
                     <div className="flex items-center justify-between">
                         <div>
-                            <p className="text-sm text-gray-600 mb-1">{card.title}</p>
-                            <p className="text-3xl font-bold text-gray-900">
+                            <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">
+                                {card.title}
+                            </p>
+                            <p className="text-3xl font-bold text-gray-900 dark:text-white">
                                 ${card.value.toLocaleString()}
                             </p>
                         </div>

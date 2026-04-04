@@ -1,7 +1,9 @@
-// src/utils/helpers.ts
+// utils/helpers.ts
+// Helper functions for financial calculations and data analysis
 
-import { Transaction, Summary } from '@/types';
+import { Transaction, Summary } from '../types';
 
+// Calculate total balance, income, and expenses
 export const calculateSummary = (transactions: Transaction[]): Summary => {
     const totalIncome = transactions
         .filter(t => t.type === 'income')
@@ -20,6 +22,7 @@ export const calculateSummary = (transactions: Transaction[]): Summary => {
     };
 };
 
+// Find the category with the highest spending
 export const getHighestSpendingCategory = (transactions: Transaction[]): string => {
     const expenses = transactions.filter(t => t.type === 'expense');
 

@@ -1,4 +1,5 @@
-// src/types/index.ts
+// types/index.ts
+// Type definitions for transactions, financial data, and user roles
 
 export type TransactionType = 'income' | 'expense';
 

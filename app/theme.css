@@ -1,0 +1,15 @@
+@layer base {
+  :root {
+    --color-background: 249 250 251;
+    --color-foreground: 17 24 39;
+  }
+
+  .dark {
+    --color-background: 17 24 39;
+    --color-foreground: 249 250 251;
+  }
+}
+
+html.dark {
+  color-scheme: dark;
+}

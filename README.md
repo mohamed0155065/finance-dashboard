@@ -1,36 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Finance Dashboard
 
-## Getting Started
+A modern, interactive finance dashboard built with Next.js, TypeScript, and Tailwind CSS. Track your income, expenses, and financial patterns with beautiful visualizations and role-based access control.
 
-First, run the development server:
+##  Features
 
+### Core Features
+- **Dashboard Overview**
+  - Summary cards showing Total Balance, Income, and Expenses
+  - Balance trend visualization (Line Chart)
+  - Spending breakdown by category (Pie Chart)
+
+- **Transactions Management**
+  - Complete list of all transactions
+  - Filter by category
+  - Search functionality
+  - Sort by date (newest first)
+  - Admin can add/delete transactions
+
+- **Financial Insights**
+  - Highest spending category analysis
+  - Monthly expense comparison
+  - Real-time financial observations
+
+- **Role-Based UI**
+  - **Viewer Mode**: Read-only access to view all data
+  - **Admin Mode**: Full access to add, edit, and delete transactions
+  - Easy role switching via dropdown
+
+### Optional Enhancements
+- **Dark Mode** - Toggle between light and dark themes
+-  **Fully Responsive** - Works seamlessly on all devices
+-  **State Management** - Clean Context API implementation
+-  **Modern UI** - Beautiful design with Tailwind CSS
+
+##  Tech Stack
+
+- **Framework**: Next.js 14 (App Router)
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS
+- **Charts**: Recharts
+- **Icons**: Lucide React
+- **State Management**: React Context API
+
+##  Installation
+
+1. Clone the repository:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+git clone https://github.com/YOUR_USERNAME/finance-dashboard.git
+cd finance-dashboard

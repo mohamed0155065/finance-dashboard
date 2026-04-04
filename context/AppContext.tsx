@@ -1,8 +1,10 @@
-// src/context/AppContext.tsx
+// context/AppContext.tsx
+// Global state management for transactions, filters, and user role
+
 'use client';
 
 import React, { createContext, useContext, useState, ReactNode } from 'react';
-import { Transaction, Role } from '@/types';
+import { Transaction, Role } from '../types';
 import { mockTransactions } from '@/data/mockDate';
 
 interface AppContextType {
@@ -62,6 +64,7 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
     );
 };
 
+// Custom hook to use the app context
 export const useAppContext = () => {
     const context = useContext(AppContext);
     if (!context) {
